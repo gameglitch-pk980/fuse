@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuse - One App. Every Moment.</title>
+    <style>
+        /* Global Setup & System UI Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        :root {
+            --bg-dark: #0b0712;
+            --card-dark: #120a21;
+            --text-light: #ffffff;
+            --text-muted: #9c99a2;
+            --accent-pink: #f43f5e;
+            --accent-purple: #8b5cf6;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Actual Website Navigation Header */
+        .site-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 10%;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+
+        .site-logo {
+            font-size: 26px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .site-logo::before {
+            content: "⚡";
+            color: #d946ef;
+        }
+
+        .site-nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .site-nav-links a:hover {
+            color: var(--text-light);
+        }
+
+        .btn-get-started {
+            background-color: #ec4899;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-get-started:hover {
+            opacity: 0.9;
+        }
+
+        /* Hero Wrapper Layout & App Mockup Presentation */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 10% 100px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-text-content {
+            max-width: 550px;
+        }
+
+        .announcement-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 25px;
+            color: #f472b6;
+        }
+
+        .hero-text-content h1 {
+            font-size: 68px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .gradient-span {
+            background: linear-gradient(to right, #ec4899, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text-content p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+        .security-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 35px;
+            font-size: 14px;
+            color: #22c55e;
+        }
+
+        .action-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-download-app {
+            background-color: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-download-app:hover {
+            opacity: 0.9;
+        }
+
+        .btn-how-it-works {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-how-it-works:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Floating Smartphone Device View Setup */
+        .hero-device-mockup {
+            position: relative;
+            width: 320px;
+            height: 640px;
+            background: #18112b;
+            border: 12px solid #2d2640;
+            border-radius: 40px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .mockup-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .mockup-app-feed {
+            background: #251b3d;
+            border-radius: 20px;
+            padding: 15px;
+            height: calc(100% - 40px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .mockup-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .avatar-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ec4899, #8b5cf6);
+        }
+
+        .mockup-main-view {
+            height: 250px;
+            background: linear-gradient(180deg, #3b0764, #0f172a);
+            border-radius: 15px;
+        }
+
+        /* Features Dashboard Grid */
+        .features-wrapper {
+            padding: 100px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .features-intro {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .features-intro h2 {
+            font-size: 46px;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background-color: var(--card-dark);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 24px;
+            padding: 35px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-meta {
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: #a855f7;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 15px 0 10px 0;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* Custom colorized backgrounds */
+        .color-purple {
+            background: linear-gradient(145deg, #241442 0%, var(--card-dark) 100%);
+        }
+
+        .color-blue {
+            background: linear-gradient(145deg, #0f2042 0%, var(--card-dark) 100%);
+        }
+
+        .stats-card-layout {
+            background: #150d2a;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-box h4 {
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        .stat-box p {
+            font-size: 13px;
+        }
+
+        /* Footer System Layout */
+        .main-footer {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            background: #06040a;
+            padding: 80px 10% 40px 10%;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-desc {
+            max-width: 320px;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-column h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: var(--text-light);
+        }
+
+        /* Responsiveness adjustments */
+        @media (max-width: 968px) {
+            .hero-section { flex-direction: column; text-align: center; justify-content: center; }
+            .hero-text-content { margin-bottom: 50px; }
+            .security-row { justify-content: center; }
+            .action-container { justify-content: center; }
+            .site-nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-navbar">
+        <div class="site-logo">Fuse</div>
+        <nav class="site-nav-links">
+            <a href="#">Features</a>
+            <a href="#">Watch</a>
+            <a href="#">Chat</a>
+        </nav>
+        <button class="btn-get-started">Get Started</button>
+    </header>
+
+    <main class="hero-section">
+        <div class="hero-text-content">
+            <div class="announcement-badge">✨ Say hello to your new favourite app</div>
+            <h1>One App.<br><span class="gradient-span">Every Moment.</span></h1>
+            <p>Scroll your feed, watch videos, and chat with the people you love — all in one place. No more juggling apps. Just you and your world.</p>
+            
+            <div class="security-row">
+                <span>🔒 End-to-end encrypted</span>
+                <span>👤 Private by default</span>
+            </div>
+
+            <div class="action-container">
+                <button class="btn-download-app">🔽 Download App — it's free</button>
+                <button class="btn-how-it-works">See How It Works →</button>
+            </div>
+        </div>
+
+        <div class="hero-device-mockup">
+            <div class="mockup-header">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="mockup-app-feed">
+                <div class="mockup-profile">
+                    <div class="avatar-circle"></div>
+                    <span>@aurora.creates</span>
+                </div>
+                <div class="mockup-main-view"></div>
+                <div style="font-size: 11px; display: flex; justify-content: space-around; padding-top: 10px;">
+                    <span>🏠 Feed</span>
+                    <span>📺 Watch</span>
+                    <span>💬 Chat</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="features-wrapper">
+        <div class="features-intro">
+            <p style="color: #ec4899; font-weight: 600;">Three platforms. One home.</p>
+            <h2>Everything you love, <br><span class="gradient-span">finally in one place.</span></h2>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="feature-card color-purple">
+                <div>
+                    <div class="card-meta">📱 FEED</div>
+                    <h3>Your moments, beautifully shared.</h3>
+                    <p>Photos, reels, stories — an Instagram-style feed that keeps you connected.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div>
+                    <div class="card-meta">▶️ WATCH</div>
+                    <h3>Endless videos, zero switching.</h3>
+                    <p>YouTube-style browsing and seamless playback built right into your core window space.</p>
+                </div>
+            </div>
+
+            <div class="feature-card color-blue">
+                <div>
+                    <div class="card-meta">💬 CHAT</div>
+                    <h3>Stay close, always.</h3>
+                    <p>WhatsApp-style messaging with intuitive fast asset and media sharing options.</p>
+                </div>
+            </div>
+
+            <div class="feature-card stats-card-layout">
+                <div class="stat-box">
+                    <h4>2M+</h4>
+                    <p>Active users</p>
+                </div>
+                <div class="stat-box">
+                    <h4>50M+</h4>
+                    <p>Posts shared</p>
+                </div>
+                <div class="stat-box">
+                    <h4>1B+</h4>
+                    <p>Messages sent</p>
+                </div>
+                <div class="stat-box">
+                    <h4>99.9%</h4>
+                    <p>Uptime guarantee</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div>
+                <div class="site-logo">Fuse</div>
+                <p class="footer-desc">One app. Every moment. Browse, watch, and chat inside a premium integrated landscape view.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Product</h4>
+                <a href="#">Feed</a>
+                <a href="#">Watch</a>
+                <a href="#">Chat</a>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <a href="#">About</a>
+                <a href="#">Blog</a>
+                <a href="#">Careers</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
